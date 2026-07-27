@@ -119,6 +119,32 @@ try {
     $pdo->exec($sql);
     echo "Reading progress table created.<br>";
     
+    // Create settings table
+    $sql = "CREATE TABLE IF NOT EXISTS settings (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        setting_name VARCHAR(100) UNIQUE NOT NULL,
+        setting_value TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_setting_name (setting_name)
+    )";
+    $pdo->exec($sql);
+    echo "Settings table created.<br>";
+    
+    // Insert default settings
+    $defaultSettings = [
+        ['site_name', 'Library System'],
+        ['site_description', 'A simple library management system.'],
+        ['admin_email', 'admin@example.com'],
+        ['items_per_page', '10']
+    ];
+    
+    $stmt = $pdo->prepare("INSERT INTO settings (setting_name, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)");
+    foreach ($defaultSettings as $setting) {
+        $stmt->execute($setting);
+    }
+    echo "Default settings inserted.<br>";
+    
     // Create admin user
     $admin_password = password_hash(ADMIN_PASSWORD, PASSWORD_BCRYPT);
     $stmt = $pdo->prepare("INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, 'admin')");
