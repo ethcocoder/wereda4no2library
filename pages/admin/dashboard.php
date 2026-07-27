@@ -376,6 +376,9 @@ $stats = get_admin_stats();
                 case 'activity':
                     loadActivity();
                     break;
+                case 'settings':
+                    loadSettings();
+                    break;
             }
         }
 

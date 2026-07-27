@@ -10,14 +10,25 @@
         <div class="card-body">
             <form id="settingsForm">
                 <div class="mb-3">
-                    <label for="appName" class="form-label">Application Name</label>
-                    <input type="text" class="form-control" id="appName" name="app_name" required>
+                    <label for="siteName" class="form-label">Site Name</label>
+                    <input type="text" class="form-control" id="siteName" name="site_name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="siteDescription" class="form-label">Site Description</label>
+                    <textarea class="form-control" id="siteDescription" name="site_description" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="adminEmail" class="form-label">Admin Email</label>
+                    <input type="email" class="form-control" id="adminEmail" name="admin_email" required>
                 </div>
                 <div class="mb-3">
                     <label for="itemsPerPage" class="form-label">Items Per Page</label>
-                    <input type="number" class="form-control" id="itemsPerPage" name="items_per_page" required>
+                    <input type="number" class="form-control" id="itemsPerPage" name="items_per_page" min="1" max="100" required>
                 </div>
-                <button type="submit" class="btn btn-primary">Save Settings</button>
+                <div id="settingsAlert" class="alert d-none" role="alert"></div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-2"></i>Save Settings
+                </button>
             </form>
         </div>
     </div>
